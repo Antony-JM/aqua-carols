@@ -70,6 +70,9 @@
   .play svg { width: 22px; height: 22px; fill: currentColor; }
   .play[aria-disabled="true"] { background: #c9d6d6; color: #556; cursor: default; }
   .hint { color: var(--muted); font-size: 12.5px; margin-top: 10px; text-align: center; line-height: 1.5; }
+  .hint a { color: var(--teal); font-weight: 500; }
+  .video { margin-top: 20px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #111; }
+  .video iframe { width: 100%; height: 100%; border: 0; display: block; }
   .sig { color: var(--muted); font-size: 12px; font-weight: 500; margin-top: 22px; line-height: 1.4; }
 
   .more { margin-top: 28px; }
@@ -111,11 +114,12 @@
       <p class="eyebrow">Now playing</p>
       <h1 id="title"></h1>
       <p class="artist" id="artist"></p>
-      <a class="play" id="play" rel="noopener">
+      <div class="video" id="video" hidden></div>
+      <a class="play" id="play" target="_blank" rel="noopener" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        <span id="playLabel">Play song</span>
+        <span id="playLabel">Play on YouTube</span>
       </a>
-      <p class="hint" id="hint">Opens in SharePoint. Sign in with your work account if asked.</p>
+      <p class="hint" id="hint"></p>
       <p class="sig">Team AQUA<br>Christmas.exe</p>
     </div>
   </article>
@@ -142,12 +146,33 @@
     document.getElementById("artist").textContent = current.artist;
     document.getElementById("moreHeading").textContent = "More from the playlist";
     var play = document.getElementById("play");
-    if (current.link) {
-      play.href = current.link;
-    } else {
+    var hint = document.getElementById("hint");
+    var id = /^[A-Za-z0-9_-]{11}$/.test(current.yt || "") ? current.yt : "";
+    if (!id) {
+      play.hidden = false;
       play.setAttribute("aria-disabled", "true");
       document.getElementById("playLabel").textContent = "Coming soon";
-      document.getElementById("hint").textContent = "This song isn't linked yet. Check back shortly!";
+      hint.textContent = "This song isn't linked yet. Check back shortly!";
+    } else if (current.embed === false) {
+      play.hidden = false;
+      play.href = "https://www.youtube.com/watch?v=" + id;
+      hint.textContent = "Opens the official video on YouTube.";
+    } else {
+      var box = document.getElementById("video");
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&playsinline=1";
+      frame.title = current.title + " by " + current.artist + " on YouTube";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allowFullscreen = true;
+      box.appendChild(frame);
+      box.hidden = false;
+      hint.textContent = "Not playing? ";
+      var alt = document.createElement("a");
+      alt.href = "https://www.youtube.com/watch?v=" + id;
+      alt.target = "_blank"; alt.rel = "noopener";
+      alt.textContent = "Open it on YouTube";
+      hint.appendChild(alt);
     }
   }
 
