@@ -9,6 +9,6 @@ window.SONGS = [
   { n: 2, title: "Let It Snow!",                    artist: "Dean Martin",     yt: "Rnil5LyK_B0" },
   { n: 3, title: "All I Want for Christmas Is You", artist: "Mariah Carey",    yt: "yXQViqx6GMY" },
   { n: 4, title: "Feliz Navidad",                   artist: "José Feliciano",  yt: "N8NcQzMQN_U" },
-  { n: 5, title: "Silent Night",                    artist: "Bing Crosby",     yt: "W_D-F5qbPfs" },
+  { n: 5, title: "Silent Night",                    artist: "Bing Crosby",     yt: "moHobaO9TlM" },
   { n: 6, title: "Joy to the World",                artist: "Whitney Houston", yt: "l1zHFT4zsa8" },
 ];
